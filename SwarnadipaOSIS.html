@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OSIS SWARNADIPA HIGH SCHOOL</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Poppins', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%); }
+        .card-hover { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .card-hover:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        .fade-in { opacity: 0; transform: translateY(20px); animation: fadeIn 0.6s ease forwards; }
+        @keyframes fadeIn { to { opacity: 1; transform: translateY(0); } }
+        .nav-link { position: relative; }
+        .nav-link::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -5px; left: 0; background: #dc2626; transition: width 0.3s; }
+        .nav-link:hover::after { width: 100%; }
+        .nav-link.active { color: #dc2626; font-weight: 600; }
+        .nav-link.active::after { width: 100%; }
+        .page { display: none; }
+        .page.active { display: block; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="w-10 h-10 flex items-center justify-center">
+                        <svg viewBox="0 0 50 60" class="w-10 h-12">
+                            <!-- Shield background -->
+                            <path d="M25 5 L45 15 L45 35 Q45 50 25 55 Q5 50 5 35 L5 15 Z" fill="#8B0000" stroke="#600000" stroke-width="1"/>
+                            
+                            <!-- Inner shield -->
+                            <path d="M25 8 L42 16 L42 33 Q42 46 25 50 Q8 46 8 33 L8 16 Z" fill="#DC143C"/>
+                            
+                            <!-- Tree (representing knowledge and growth) -->
+                            <path d="M25 20 L25 42" stroke="#FFD700" stroke-width="2" fill="none"/>
+                            <circle cx="25" cy="18" r="6" fill="#228B22"/>
+                            <circle cx="22" cy="16" r="4" fill="#32CD32"/>
+                            <circle cx="28" cy="16" r="4" fill="#32CD32"/>
+                            <circle cx="25" cy="14" r="3" fill="#90EE90"/>
+                            
+                            <!-- Book at base -->
+                            <rect x="20" y="40" width="10" height="6" fill="#FFD700" rx="1"/>
+                            <line x1="22" y1="42" x2="28" y2="42" stroke="#8B0000" stroke-width="0.5"/>
+                            <line x1="22" y1="44" x2="28" y2="44" stroke="#8B0000" stroke-width="0.5"/>
+                            
+                            <!-- Banner with text -->
+                            <path d="M10 48 L40 48 L38 52 L12 52 Z" fill="#FFD700"/>
+                            <text x="25" y="51" text-anchor="middle" class="text-xs font-bold" fill="#8B0000">SWARNADIPA</text>
+                        </svg>
+                    </div>
+                    <span class="ml-3 text-xl font-bold text-gray-800">OSIS SWARNADIPA HIGH SCHOOL</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#" class="nav-link text-gray-700 hover:text-red-600 font-medium" onclick="showPage('home')">Beranda</a>
+                    <a href="#" class="nav-link text-gray-700 hover:text-red-600 font-medium" onclick="showPage('about')">Tentang</a>
+                    <a href="#" class="nav-link text-gray-700 hover:text-red-600 font-medium" onclick="showPage('programs')">Program</a>
+                    <a href="#" class="nav-link text-gray-700 hover:text-red-600 font-medium" onclick="showPage('news')">Berita</a>
+                    <a href="#" class="nav-link text-gray-700 hover:text-red-600 font-medium" onclick="showPage('gallery')">Galeri</a>
+                    <a href="#" class="nav-link text-gray-700 hover:text-red-600 font-medium" onclick="showPage('contact')">Kontak</a>
+                </div>
+                <button id="mobile-menu-btn" class="md:hidden text-gray-700">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white border-t">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="#" class="block px-3 py-2 text-gray-700 hover:bg-gray-100 rounded" onclick="showPage('home')">Beranda</a>
+                <a href="#" class="block px-3 py-2 text-gray-700 hover:bg-gray-100 rounded" onclick="showPage('about')">Tentang</a>
+                <a href="#" class="block px-3 py-2 text-gray-700 hover:bg-gray-100 rounded" onclick="showPage('programs')">Program</a>
+                <a href="#" class="block px-3 py-2 text-gray-700 hover:bg-gray-100 rounded" onclick="showPage('news')">Berita</a>
+                <a href="#" class="block px-3 py-2 text-gray-700 hover:bg-gray-100 rounded" onclick="showPage('gallery')">Galeri</a>
+                <a href="#" class="block px-3 py-2 text-gray-700 hover:bg-gray-100 rounded" onclick="showPage('contact')">Kontak</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="home-page" class="page active">
+        <!-- Hero Section -->
+        <section class="gradient-bg pt-16 pb-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20">
+                <div class="text-center text-white">
+                    <h1 class="text-5xl md:text-6xl font-bold mb-6 fade-in">OSIS SWARNADIPA HIGH SCHOOL</h1>
+                    <p class="text-xl md:text-2xl mb-8 fade-in opacity-90">Kebenaran suluh abadi, ilmu warisan suci</p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center fade-in">
+                        <button onclick="showPage('about')" class="bg-white hover:bg-gray-100 text-red-600 font-semibold py-3 px-8 rounded-full transition duration-300 transform hover:scale-105">
+                            Tentang Kami
+                        </button>
+                        <button onclick="showPage('programs')" class="border-2 border-white text-white hover:bg-white hover:text-red-600 font-semibold py-3 px-8 rounded-full transition duration-300">
+                            Lihat Program
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Overview -->
+        <section class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-bold text-gray-800 mb-4">Selamat Datang di OSIS SWARNADIPA HIGH SCHOOL</h2>
+                    <p class="text-xl text-gray-600 max-w-3xl mx-auto">Organisasi siswa yang berkomitmen untuk mengembangkan potensi dan membangun karakter kepemimpinan</p>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="text-center card-hover bg-red-50 p-8 rounded-lg">
+                        <div class="text-5xl mb-4">🎯</div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-4">Visi Kami</h3>
+                        <p class="text-gray-600">Menjadi organisasi siswa yang unggul dalam mengembangkan potensi akademik dan non-akademik</p>
+                    </div>
+                    
+                    <div class="text-center card-hover bg-red-50 p-8 rounded-lg">
+                        <div class="text-5xl mb-4">🚀</div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-4">Program Unggulan</h3>
+                        <p class="text-gray-600">25+ program kerja inovatif di berbagai bidang untuk mengembangkan bakat siswa</p>
+                    </div>
+                    
+                    <div class="text-center card-hover bg-red-50 p-8 rounded-lg">
+                        <div class="text-5xl mb-4">🏆</div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-4">Prestasi</h3>
+                        <p class="text-gray-600">50+ prestasi yang telah diraih dalam berbagai kompetisi tingkat regional dan nasional</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- About Page -->
+    <div id="about-page" class="page pt-16">
+        <section class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h1 class="text-5xl font-bold text-gray-800 mb-4">Tentang OSIS</h1>
+                    <p class="text-xl text-gray-600 max-w-3xl mx-auto">Organisasi Siswa Intra Sekolah yang berkomitmen untuk mengembangkan potensi siswa dan membangun karakter kepemimpinan</p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-12 items-center mb-16">
+                    <div>
+                        <h2 class="text-3xl font-bold text-gray-800 mb-6">Visi & Misi</h2>
+                        <div class="space-y-6">
+                            <div class="bg-red-50 p-6 rounded-lg">
+                                <h3 class="font-semibold text-red-800 mb-2">🎯 Visi</h3>
+                                <p class="text-gray-700">Menjadi organisasi siswa yang unggul dalam mengembangkan potensi akademik, non-akademik, dan karakter siswa SWARNADIPA HIGH SCHOOL.</p>
+                            </div>
+                            <div class="bg-red-50 p-6 rounded-lg">
+                                <h3 class="font-semibold text-red-800 mb-2">🚀 Misi</h3>
+                                <ul class="text-gray-700 space-y-2">
+                                    <li>• Mengembangkan kreativitas dan inovasi siswa</li>
+                                    <li>• Membangun karakter kepemimpinan yang bertanggung jawab</li>
+                                    <li>• Menciptakan lingkungan sekolah yang kondusif</li>
+                                    <li>• Menjadi jembatan komunikasi antara siswa dan sekolah</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="bg-gradient-to-br from-red-500 to-red-600 p-6 rounded-lg text-white text-center card-hover">
+                            <div class="text-3xl font-bold mb-2">500+</div>
+                            <div class="text-red-100">Anggota Aktif</div>
+                        </div>
+                        <div class="bg-gradient-to-br from-red-600 to-red-700 p-6 rounded-lg text-white text-center card-hover">
+                            <div class="text-3xl font-bold mb-2">25+</div>
+                            <div class="text-red-100">Program Kerja</div>
+                        </div>
+                        <div class="bg-gradient-to-br from-red-700 to-red-800 p-6 rounded-lg text-white text-center card-hover">
+                            <div class="text-3xl font-bold mb-2">15</div>
+                            <div class="text-red-100">Divisi</div>
+                        </div>
+                        <div class="bg-gradient-to-br from-red-800 to-red-900 p-6 rounded-lg text-white text-center card-hover">
+                            <div class="text-3xl font-bold mb-2">50+</div>
+                            <div class="text-red-100">Prestasi</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Struktur Organisasi -->
+                <div class="bg-gray-50 p-8 rounded-lg mb-16">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center">Struktur Organisasi</h2>
+                    
+                    <!-- Pengurus Inti -->
+                    <div class="mb-12">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">Pengurus Inti</h3>
+                        <div class="grid md:grid-cols-3 gap-6">
+                            <div class="bg-white p-6 rounded-lg text-center card-hover">
+                                <div class="w-20 h-20 rounded-full mx-auto mb-4 overflow-hidden">
+                                    <img src="https://i.pinimg.com/1200x/2f/98/ce/2f98ce3433bd5f1fd681bfaecadd2be2.jpg" alt="Giulio Geoffrey" class="w-full h-full object-cover object-top" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+                                </div>
+                                <h4 class="font-bold text-gray-800 mb-2">Ketua OSIS</h4>
+                                <p class="text-gray-600 font-semibold">Giulio Geoffrey</p>
+                                <p class="text-sm text-gray-500">Kelas XII IPA 1</p>
+                            </div>
+                            <div class="bg-white p-6 rounded-lg text-center card-hover">
+                                <div class="w-20 h-20 rounded-full mx-auto mb-4 overflow-hidden">
+                                    <img src="https://i.pinimg.com/736x/fa/43/b8/fa43b877e645220d092996cbc95f85e2.jpg" alt="Therese Angelique" class="w-full h-full object-cover object-top" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+                                </div>
+                                <h4 class="font-bold text-gray-800 mb-2">Wakil Ketua</h4>
+                                <p class="text-gray-600 font-semibold">Therese Angelique</p>
+                                <p class="text-sm text-gray-500">Kelas XII IPS 1</p>
+                            </div>
+                            <div class="bg-white p-6 rounded-lg text-center card-hover">
+                                <div class="w-20 h-20 rounded-full mx-auto mb-4 overflow-hidden">
+                                    <img src="https://i.pinimg.com/736x/05/4f/48/054f48547ee2560a010946266e7ae10d.jpg" alt="Madeleine Celeste" class="w-full h-full object-cover object-top" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+                                </div>
+                                <h4 class="font-bold text-gray-800 mb-2">Sekretaris</h4>
+                                <p class="text-gray-600 font-semibold">Madeleine Celeste</p>
+                                <p class="text-sm text-gray-500">Kelas XI IPA 2</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bendahara dan Koordinator -->
+                    <div class="mb-12">
+                        <div class="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+                            <div class="bg-white p-6 rounded-lg text-center card-hover">
+                                <div class="w-20 h-20 rounded-full mx-auto mb-4 overflow-hidden">
+                                    <img src="https://i.pinimg.com/1200x/1b/0e/49/1b0e49fc31e9b039d3340a610941016b.jpg" alt="Beatrice Noelle" class="w-full h-full object-cover object-top" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+                                </div>
+                                <h4 class="font-bold text-gray-800 mb-2">Bendahara</h4>
+                                <p class="text-gray-600 font-semibold">Beatrice Noelle</p>
+                                <p class="text-sm text-gray-500">Kelas XI IPS 1</p>
+                            </div>
+                            <div class="bg-white p-6 rounded-lg text-center card-hover">
+                                <div class="w-20 h-20 rounded-full mx-auto mb-4 overflow-hidden">
+                                    <img src="https://i.pinimg.com/1200x/2f/98/ce/2f98ce3433bd5f1fd681bfaecadd2be2.jpg" alt="Arthur Benedict" class="w-full h-full object-cover object-top" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+                                </div>
+                                <h4 class="font-bold text-gray-800 mb-2">Koordinator Umum</h4>
+                                <p class="text-gray-600 font-semibold">Arthur Benedict</p>
+                                <p class="text-sm text-gray-500">Kelas XI IPA 1</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kepala Divisi -->
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">Kepala Divisi</h3>
+                        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            <div class="bg-white p-6 rounded-lg text-center card-hover">
+                                <div class="w-16 h-16 rounded-full mx-auto mb-4 overflow-hidden">
+                                    <img src="https://i.pinimg.com/1200x/8c/85/a9/8c85a98a445d87ec6d8c3a84fd7985cc.jpg" alt="Cassandra Elise" class="w-full h-full object-cover object-top" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+                                </div>
+                                <h4 class="font-bold text-gray-800 mb-2">Divisi Akademik</h4>
+                                <p class="text-gray-600 font-semibold">Cassandra Elise</p>
+                                <p class="text-sm text-gray-500">Kelas XI IPA 3</p>
+                            </div>
+                            
+                            <div class="bg-white p-6 rounded-lg text-center card-hover">
+                                <div class="w-16 h-16 rounded-full mx-auto mb-4 overflow-hidden">
+                                    <img src="https://i.pinimg.com/736x/58/b8/d0/58b8d0e6772c54f3b1154270e870137b.jpg" alt="Gabriella Diane" class="w-full h-full object-cover object-top" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+                                </div>
+                                <h4 class="font-bold text-gray-800 mb-2">Divisi Seni & Budaya</h4>
+                                <p class="text-gray-600 font-semibold">Gabriella Diane</p>
+                                <p class="text-sm text-gray-500">Kelas XI IPS 2</p>
+                            </div>
+                            
+                            <div class="bg-white p-6 rounded-lg text-center card-hover">
+                                <div class="w-16 h-16 rounded-full mx-auto mb-4 overflow-hidden">
+                                    <img src="https://i.pinimg.com/736x/d1/0b/24/d10b24909d7aa399a13ce04976e3e469.jpg" alt="Damian Hugh" class="w-full h-full object-cover object-top" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+                                </div>
+                                <h4 class="font-bold text-gray-800 mb-2">Divisi Olahraga</h4>
+                                <p class="text-gray-600 font-semibold">Damian Hugh</p>
+                                <p class="text-sm text-gray-500">Kelas XI IPA 1</p>
+                            </div>
+                            
+                            <div class="bg-white p-6 rounded-lg text-center card-hover">
+                                <div class="w-16 h-16 rounded-full mx-auto mb-4 overflow-hidden">
+                                    <img src="https://i.pinimg.com/1200x/60/76/31/607631331000a2fd614b392709c95cc7.jpg" alt="Helena Ruth" class="w-full h-full object-cover object-top" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+                                </div>
+                                <h4 class="font-bold text-gray-800 mb-2">Divisi Lingkungan</h4>
+                                <p class="text-gray-600 font-semibold">Helena Ruth</p>
+                                <p class="text-sm text-gray-500">Kelas X IPA 2</p>
+                            </div>
+                            
+                            <div class="bg-white p-6 rounded-lg text-center card-hover">
+                                <div class="w-16 h-16 rounded-full mx-auto mb-4 overflow-hidden">
+                                    <img src="https://i.pinimg.com/736x/22/e8/16/22e816b7d6b0a5f7289153fcc95b9250.jpg" alt="Catherine Anne" class="w-full h-full object-cover object-top" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+                                </div>
+                                <h4 class="font-bold text-gray-800 mb-2">Divisi Sosial</h4>
+                                <p class="text-gray-600 font-semibold">Catherine Anne</p>
+                                <p class="text-sm text-gray-500">Kelas X IPS 1</p>
+                            </div>
+                            
+                            <div class="bg-white p-6 rounded-lg text-center card-hover">
+                                <div class="w-16 h-16 rounded-full mx-auto mb-4 overflow-hidden">
+                                    <img src="https://i.pinimg.com/1200x/37/74/9e/37749e316bdb77fb52504907a374adfc.jpg" alt="Harvey Nicholas" class="w-full h-full object-cover object-top" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+                                </div>
+                                <h4 class="font-bold text-gray-800 mb-2">Divisi Teknologi</h4>
+                                <p class="text-gray-600 font-semibold">Harvey Nicholas</p>
+                                <p class="text-sm text-gray-500">Kelas X IPA 1</p>
+                            </div>
+                            
+                            <div class="bg-white p-6 rounded-lg text-center card-hover">
+                                <div class="w-16 h-16 rounded-full mx-auto mb-4 overflow-hidden">
+                                    <img src="https://i.pinimg.com/1200x/33/b3/c5/33b3c56e6d47cd7d54ae49cbb7384a09.jpg" alt="Lucy Vivienne" class="w-full h-full object-cover object-top" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+                                </div>
+                                <h4 class="font-bold text-gray-800 mb-2">Divisi Humas</h4>
+                                <p class="text-gray-600 font-semibold">Lucy Vivienne</p>
+                                <p class="text-sm text-gray-500">Kelas X IPS 2</p>
+                            </div>
+                            
+                            <div class="bg-white p-6 rounded-lg text-center card-hover">
+                                <div class="w-16 h-16 rounded-full mx-auto mb-4 overflow-hidden">
+                                    <img src="https://i.pinimg.com/1200x/24/cc/21/24cc210e5d53943504962e2c5ad6e742.jpg" alt="Adrian Thomas" class="w-full h-full object-cover object-top" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+                                </div>
+                                <h4 class="font-bold text-gray-800 mb-2">Divisi Kemanusiaan</h4>
+                                <p class="text-gray-600 font-semibold">Adrian Thomas</p>
+                                <p class="text-sm text-gray-500">Kelas XI IPA 2</p>
+                            </div>
+                            
+                            <div class="bg-white p-6 rounded-lg text-center card-hover">
+                                <div class="w-16 h-16 rounded-full mx-auto mb-4 overflow-hidden">
+                                    <img src="https://i.pinimg.com/1200x/69/02/ab/6902ab132d02679d9af7a01f20e869ae.jpg" alt="Tristan Alexander" class="w-full h-full object-cover object-top" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+                                </div>
+                                <h4 class="font-bold text-gray-800 mb-2">Divisi Acara</h4>
+                                <p class="text-gray-600 font-semibold">Tristan Alexander</p>
+                                <p class="text-sm text-gray-500">Kelas X IPA 3</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Statistik Keanggotaan -->
+                <div class="bg-white p-8 rounded-lg shadow-lg">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center">Statistik Keanggotaan</h2>
+                    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="text-center">
+                            <div class="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <span class="text-2xl">👥</span>
+                            </div>
+                            <div class="text-3xl font-bold text-blue-600 mb-2">500+</div>
+                            <p class="text-gray-600">Total Anggota</p>
+                        </div>
+                        
+                        <div class="text-center">
+                            <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <span class="text-2xl">🏆</span>
+                            </div>
+                            <div class="text-3xl font-bold text-green-600 mb-2">25</div>
+                            <p class="text-gray-600">Pengurus Inti</p>
+                        </div>
+                        
+                        <div class="text-center">
+                            <div class="w-20 h-20 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <span class="text-2xl">📋</span>
+                            </div>
+                            <div class="text-3xl font-bold text-purple-600 mb-2">9</div>
+                            <p class="text-gray-600">Divisi Aktif</p>
+                        </div>
+                        
+                        <div class="text-center">
+                            <div class="w-20 h-20 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <span class="text-2xl">⭐</span>
+                            </div>
+                            <div class="text-3xl font-bold text-yellow-600 mb-2">95%</div>
+                            <p class="text-gray-600">Tingkat Partisipasi</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Programs Page -->
+    <div id="programs-page" class="page pt-16">
+        <section class="py-20 bg-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h1 class="text-5xl font-bold text-gray-800 mb-4">Program Kerja</h1>
+                    <p class="text-xl text-gray-600">Berbagai program inovatif untuk mengembangkan potensi siswa</p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                        <div class="bg-gradient-to-r from-red-500 to-red-600 p-6">
+                            <div class="text-4xl mb-4">📚</div>
+                            <h3 class="text-xl font-bold text-white">Akademik</h3>
+                        </div>
+                        <div class="p-6">
+                            <ul class="space-y-2 text-gray-700">
+                                <li>• Bimbingan Belajar Gratis</li>
+                                <li>• Olimpiade Sains</li>
+                                <li>• English Club</li>
+                                <li>• Perpustakaan Digital</li>
+                                <li>• Study Group</li>
+                                <li>• Peer Tutoring</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                        <div class="bg-gradient-to-r from-red-600 to-red-700 p-6">
+                            <div class="text-4xl mb-4">🎨</div>
+                            <h3 class="text-xl font-bold text-white">Seni & Budaya</h3>
+                        </div>
+                        <div class="p-6">
+                            <ul class="space-y-2 text-gray-700">
+                                <li>• Festival Seni Sekolah</li>
+                                <li>• Teater & Drama</li>
+                                <li>• Musik & Band</li>
+                                <li>• Tari Tradisional</li>
+                                <li>• Pameran Karya Seni</li>
+                                <li>• Workshop Kreativitas</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                        <div class="bg-gradient-to-r from-purple-500 to-purple-600 p-6">
+                            <div class="text-4xl mb-4">⚽</div>
+                            <h3 class="text-xl font-bold text-white">Olahraga</h3>
+                        </div>
+                        <div class="p-6">
+                            <ul class="space-y-2 text-gray-700">
+                                <li>• Turnamen Antar Kelas</li>
+                                <li>• Klub Sepak Bola</li>
+                                <li>• Basket & Voli</li>
+                                <li>• Senam Pagi</li>
+                                <li>• Badminton Club</li>
+                                <li>• Marathon Sekolah</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                        <div class="bg-gradient-to-r from-red-500 to-red-600 p-6">
+                            <div class="text-4xl mb-4">🌱</div>
+                            <h3 class="text-xl font-bold text-white">Lingkungan</h3>
+                        </div>
+                        <div class="p-6">
+                            <ul class="space-y-2 text-gray-700">
+                                <li>• Green School Program</li>
+                                <li>• Bank Sampah</li>
+                                <li>• Taman Sekolah</li>
+                                <li>• Kampanye Go Green</li>
+                                <li>• Daur Ulang Kreatif</li>
+                                <li>• Edukasi Lingkungan</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                        <div class="bg-gradient-to-r from-yellow-500 to-yellow-600 p-6">
+                            <div class="text-4xl mb-4">🤝</div>
+                            <h3 class="text-xl font-bold text-white">Sosial</h3>
+                        </div>
+                        <div class="p-6">
+                            <ul class="space-y-2 text-gray-700">
+                                <li>• Bakti Sosial</li>
+                                <li>• Donor Darah</li>
+                                <li>• Kunjungan Panti Asuhan</li>
+                                <li>• Penggalangan Dana</li>
+                                <li>• Bantuan Korban Bencana</li>
+                                <li>• Program Peduli Sesama</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                        <div class="bg-gradient-to-r from-indigo-500 to-indigo-600 p-6">
+                            <div class="text-4xl mb-4">💻</div>
+                            <h3 class="text-xl font-bold text-white">Teknologi</h3>
+                        </div>
+                        <div class="p-6">
+                            <ul class="space-y-2 text-gray-700">
+                                <li>• Coding Club</li>
+                                <li>• Digital Marketing</li>
+                                <li>• Robotika</li>
+                                <li>• Media Sosial Sekolah</li>
+                                <li>• Web Development</li>
+                                <li>• IT Support</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- News Page -->
+    <div id="news-page" class="page pt-16">
+        <section class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h1 class="text-5xl font-bold text-gray-800 mb-4">Berita Terkini</h1>
+                    <p class="text-xl text-gray-600">Update terbaru kegiatan dan prestasi OSIS</p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <article class="bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                        <div class="h-48 bg-gradient-to-r from-blue-400 to-blue-500 flex items-center justify-center">
+                            <span class="text-6xl">🏆</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="text-sm text-blue-600 font-semibold mb-2">15 Desember 2024</div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-3">Juara 1 Lomba Debat Tingkat Provinsi</h3>
+                            <p class="text-gray-600 mb-4">Tim debat OSIS berhasil meraih juara 1 dalam kompetisi debat bahasa Indonesia tingkat provinsi dengan tema "Pendidikan Digital". Prestasi membanggakan ini diraih setelah melalui seleksi ketat dari 50 sekolah se-provinsi.</p>
+                            <button class="text-blue-600 font-semibold hover:text-blue-800 transition duration-300">Baca Selengkapnya →</button>
+                        </div>
+                    </article>
+                    
+                    <article class="bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                        <div class="h-48 bg-gradient-to-r from-green-400 to-green-500 flex items-center justify-center">
+                            <span class="text-6xl">🌱</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="text-sm text-green-600 font-semibold mb-2">12 Desember 2024</div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-3">Program Green School Diluncurkan</h3>
+                            <p class="text-gray-600 mb-4">OSIS meluncurkan program Green School untuk menciptakan lingkungan sekolah yang lebih hijau dan berkelanjutan. Program ini meliputi penanaman pohon, pengelolaan sampah, dan edukasi lingkungan.</p>
+                            <button class="text-green-600 font-semibold hover:text-green-800 transition duration-300">Baca Selengkapnya →</button>
+                        </div>
+                    </article>
+                    
+                    <article class="bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                        <div class="h-48 bg-gradient-to-r from-purple-400 to-purple-500 flex items-center justify-center">
+                            <span class="text-6xl">🎭</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="text-sm text-purple-600 font-semibold mb-2">10 Desember 2024</div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-3">Festival Seni Sekolah 2024</h3>
+                            <p class="text-gray-600 mb-4">Festival seni tahunan menampilkan berbagai pertunjukan musik, tari, dan teater dari siswa-siswi berbakat. Acara ini dihadiri oleh lebih dari 1000 pengunjung dari berbagai sekolah.</p>
+                            <button class="text-purple-600 font-semibold hover:text-purple-800 transition duration-300">Baca Selengkapnya →</button>
+                        </div>
+                    </article>
+
+                    <article class="bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                        <div class="h-48 bg-gradient-to-r from-red-400 to-red-500 flex items-center justify-center">
+                            <span class="text-6xl">🤝</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="text-sm text-red-600 font-semibold mb-2">8 Desember 2024</div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-3">Bakti Sosial ke Panti Asuhan</h3>
+                            <p class="text-gray-600 mb-4">OSIS mengadakan kegiatan bakti sosial dengan mengunjungi panti asuhan dan memberikan bantuan berupa sembako, alat tulis, dan mainan untuk anak-anak.</p>
+                            <button class="text-red-600 font-semibold hover:text-red-800 transition duration-300">Baca Selengkapnya →</button>
+                        </div>
+                    </article>
+
+                    <article class="bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                        <div class="h-48 bg-gradient-to-r from-yellow-400 to-yellow-500 flex items-center justify-center">
+                            <span class="text-6xl">💻</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="text-sm text-yellow-600 font-semibold mb-2">5 Desember 2024</div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-3">Workshop Coding untuk Pemula</h3>
+                            <p class="text-gray-600 mb-4">Divisi teknologi OSIS mengadakan workshop coding untuk siswa kelas X dan XI. Workshop ini mengajarkan dasar-dasar pemrograman web dengan HTML, CSS, dan JavaScript.</p>
+                            <button class="text-yellow-600 font-semibold hover:text-yellow-800 transition duration-300">Baca Selengkapnya →</button>
+                        </div>
+                    </article>
+
+                    <article class="bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                        <div class="h-48 bg-gradient-to-r from-indigo-400 to-indigo-500 flex items-center justify-center">
+                            <span class="text-6xl">⚽</span>
+                        </div>
+                        <div class="p-6">
+                            <div class="text-sm text-indigo-600 font-semibold mb-2">3 Desember 2024</div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-3">Turnamen Futsal Antar Kelas</h3>
+                            <p class="text-gray-600 mb-4">Turnamen futsal antar kelas berhasil diselenggarakan dengan antusias tinggi. Kelas XII IPA 1 berhasil menjadi juara setelah mengalahkan XII IPS 2 di final.</p>
+                            <button class="text-indigo-600 font-semibold hover:text-indigo-800 transition duration-300">Baca Selengkapnya →</button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Gallery Page -->
+    <div id="gallery-page" class="page pt-16">
+        <section class="py-20 bg-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h1 class="text-5xl font-bold text-gray-800 mb-4">Galeri Kegiatan</h1>
+                    <p class="text-xl text-gray-600">Dokumentasi kegiatan dan momen berharga OSIS</p>
+                </div>
+                
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mb-12">
+                    <div class="bg-gradient-to-br from-blue-400 to-blue-500 aspect-square rounded-lg flex items-center justify-center text-white text-4xl card-hover cursor-pointer" onclick="openModal('Kegiatan Bakti Sosial', '🤝')">
+                        🤝
+                    </div>
+                    <div class="bg-gradient-to-br from-green-400 to-green-500 aspect-square rounded-lg flex items-center justify-center text-white text-4xl card-hover cursor-pointer" onclick="openModal('Festival Seni Sekolah', '🎨')">
+                        🎨
+                    </div>
+                    <div class="bg-gradient-to-br from-purple-400 to-purple-500 aspect-square rounded-lg flex items-center justify-center text-white text-4xl card-hover cursor-pointer" onclick="openModal('Turnamen Olahraga', '⚽')">
+                        ⚽
+                    </div>
+                    <div class="bg-gradient-to-br from-red-400 to-red-500 aspect-square rounded-lg flex items-center justify-center text-white text-4xl card-hover cursor-pointer" onclick="openModal('Program Lingkungan', '🌱')">
+                        🌱
+                    </div>
+                    <div class="bg-gradient-to-br from-yellow-400 to-yellow-500 aspect-square rounded-lg flex items-center justify-center text-white text-4xl card-hover cursor-pointer" onclick="openModal('Lomba Debat', '🏆')">
+                        🏆
+                    </div>
+                    <div class="bg-gradient-to-br from-indigo-400 to-indigo-500 aspect-square rounded-lg flex items-center justify-center text-white text-4xl card-hover cursor-pointer" onclick="openModal('Workshop Teknologi', '💻')">
+                        💻
+                    </div>
+                    <div class="bg-gradient-to-br from-pink-400 to-pink-500 aspect-square rounded-lg flex items-center justify-center text-white text-4xl card-hover cursor-pointer" onclick="openModal('Pelatihan Kepemimpinan', '👥')">
+                        👥
+                    </div>
+                    <div class="bg-gradient-to-br from-teal-400 to-teal-500 aspect-square rounded-lg flex items-center justify-center text-white text-4xl card-hover cursor-pointer" onclick="openModal('Kegiatan Akademik', '📚')">
+                        📚
+                    </div>
+                </div>
+
+                <!-- Video Gallery -->
+                <div class="bg-white p-8 rounded-lg shadow-lg">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center">Video Kegiatan</h2>
+                    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div class="bg-gray-100 aspect-video rounded-lg flex items-center justify-center card-hover cursor-pointer">
+                            <div class="text-center">
+                                <div class="text-4xl mb-2">▶️</div>
+                                <p class="text-gray-600 font-semibold">Festival Seni 2024</p>
+                            </div>
+                        </div>
+                        <div class="bg-gray-100 aspect-video rounded-lg flex items-center justify-center card-hover cursor-pointer">
+                            <div class="text-center">
+                                <div class="text-4xl mb-2">▶️</div>
+                                <p class="text-gray-600 font-semibold">Lomba Debat Provinsi</p>
+                            </div>
+                        </div>
+                        <div class="bg-gray-100 aspect-video rounded-lg flex items-center justify-center card-hover cursor-pointer">
+                            <div class="text-center">
+                                <div class="text-4xl mb-2">▶️</div>
+                                <p class="text-gray-600 font-semibold">Green School Program</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contact-page" class="page pt-16">
+        <section class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h1 class="text-5xl font-bold text-gray-800 mb-4">Hubungi Kami</h1>
+                    <p class="text-xl text-gray-600">Punya pertanyaan atau ingin bergabung? Jangan ragu untuk menghubungi kami!</p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-12">
+                    <div>
+                        <h2 class="text-3xl font-bold text-gray-800 mb-6">Informasi Kontak</h2>
+                        <div class="space-y-6">
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
+                                    <span class="text-blue-600 text-xl">📍</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800">Alamat</h4>
+                                    <p class="text-gray-600">Jl. Pendidikan No. 123, Jakarta Selatan 12345</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mr-4">
+                                    <span class="text-green-600 text-xl">📞</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800">Telepon</h4>
+                                    <p class="text-gray-600">(021) 1234-5678</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mr-4">
+                                    <span class="text-purple-600 text-xl">✉️</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800">Email</h4>
+                                    <p class="text-gray-600">osis@swarnadipa.sch.id</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center">
+                                <div class="w-12 h-12 bg-pink-100 rounded-lg flex items-center justify-center mr-4">
+                                    <span class="text-pink-600 text-xl">📱</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800">Media Sosial</h4>
+                                    <p class="text-gray-600">@osis_swarnadipa</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-50 p-8 rounded-lg">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-6">Kirim Pesan</h3>
+                        <form class="space-y-6" onsubmit="handleSubmit(event)">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Nama Lengkap</label>
+                                <input type="text" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                                <input type="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Nomor Telepon</label>
+                                <input type="tel" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Subjek</label>
+                                <select required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                    <option value="">Pilih Subjek</option>
+                                    <option value="info">Informasi Umum</option>
+                                    <option value="join">Bergabung dengan OSIS</option>
+                                    <option value="program">Pertanyaan Program</option>
+                                    <option value="kerjasama">Kerjasama</option>
+                                    <option value="lainnya">Lainnya</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Pesan</label>
+                                <textarea rows="4" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Tulis pesan Anda di sini..."></textarea>
+                            </div>
+                            
+                            <button type="submit" class="w-full bg-gradient-to-r from-blue-500 to-purple-600 text-white font-semibold py-3 px-6 rounded-lg hover:from-blue-600 hover:to-purple-700 transition duration-300 transform hover:scale-105">
+                                Kirim Pesan
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 flex items-center justify-center">
+                            <svg viewBox="0 0 50 60" class="w-10 h-12">
+                                <!-- Shield background -->
+                                <path d="M25 5 L45 15 L45 35 Q45 50 25 55 Q5 50 5 35 L5 15 Z" fill="#8B0000" stroke="#600000" stroke-width="1"/>
+                                
+                                <!-- Inner shield -->
+                                <path d="M25 8 L42 16 L42 33 Q42 46 25 50 Q8 46 8 33 L8 16 Z" fill="#DC143C"/>
+                                
+                                <!-- Tree (representing knowledge and growth) -->
+                                <path d="M25 20 L25 42" stroke="#FFD700" stroke-width="2" fill="none"/>
+                                <circle cx="25" cy="18" r="6" fill="#228B22"/>
+                                <circle cx="22" cy="16" r="4" fill="#32CD32"/>
+                                <circle cx="28" cy="16" r="4" fill="#32CD32"/>
+                                <circle cx="25" cy="14" r="3" fill="#90EE90"/>
+                                
+                                <!-- Book at base -->
+                                <rect x="20" y="40" width="10" height="6" fill="#FFD700" rx="1"/>
+                                <line x1="22" y1="42" x2="28" y2="42" stroke="#8B0000" stroke-width="0.5"/>
+                                <line x1="22" y1="44" x2="28" y2="44" stroke="#8B0000" stroke-width="0.5"/>
+                                
+                                <!-- Banner with text -->
+                                <path d="M10 48 L40 48 L38 52 L12 52 Z" fill="#FFD700"/>
+                                <text x="25" y="51" text-anchor="middle" class="text-xs font-bold" fill="#8B0000">SWARNADIPA</text>
+                            </svg>
+                        </div>
+                        <span class="ml-3 text-xl font-bold">OSIS SWARNADIPA HIGH SCHOOL</span>
+                    </div>
+                    <p class="text-gray-400">Membangun generasi unggul, berkarakter, dan berprestasi untuk masa depan Indonesia yang lebih baik.</p>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Menu Utama</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" onclick="showPage('home')" class="hover:text-white transition duration-300">Beranda</a></li>
+                        <li><a href="#" onclick="showPage('about')" class="hover:text-white transition duration-300">Tentang</a></li>
+                        <li><a href="#" onclick="showPage('programs')" class="hover:text-white transition duration-300">Program</a></li>
+                        <li><a href="#" onclick="showPage('news')" class="hover:text-white transition duration-300">Berita</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Program Unggulan</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>Bimbingan Belajar</li>
+                        <li>Festival Seni</li>
+                        <li>Green School</li>
+                        <li>Coding Club</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Ikuti Kami</h4>
+                    <div class="flex space-x-4">
+                        <button class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center hover:bg-blue-700 transition duration-300">
+                            <span class="text-sm">📘</span>
+                        </button>
+                        <button class="w-10 h-10 bg-pink-600 rounded-lg flex items-center justify-center hover:bg-pink-700 transition duration-300">
+                            <span class="text-sm">📷</span>
+                        </button>
+                        <button class="w-10 h-10 bg-blue-400 rounded-lg flex items-center justify-center hover:bg-blue-500 transition duration-300">
+                            <span class="text-sm">🐦</span>
+                        </button>
+                        <button class="w-10 h-10 bg-red-600 rounded-lg flex items-center justify-center hover:bg-red-700 transition duration-300">
+                            <span class="text-sm">📺</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 OSIS SWARNADIPA HIGH SCHOOL. Semua hak dilindungi undang-undang.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div id="modal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white rounded-lg p-8 max-w-md mx-4">
+            <div class="text-center">
+                <div id="modal-icon" class="text-6xl mb-4"></div>
+                <h3 id="modal-title" class="text-2xl font-bold text-gray-800 mb-4"></h3>
+                <p class="text-gray-600 mb-6">Dokumentasi kegiatan ini menunjukkan antusiasme dan partisipasi aktif siswa-siswi dalam berbagai program OSIS.</p>
+                <button onclick="closeModal()" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-6 rounded-lg transition duration-300">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentPage = 'home';
+
+        // Show specific page
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            document.getElementById(pageId + '-page').classList.add('active');
+            
+            // Update navigation
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Add active class to current nav link
+            document.querySelectorAll('.nav-link').forEach(link => {
+                if (link.getAttribute('onclick') && link.getAttribute('onclick').includes(pageId)) {
+                    link.classList.add('active');
+                }
+            });
+            
+            currentPage = pageId;
+            
+            // Close mobile menu
+            document.getElementById('mobile-menu').classList.add('hidden');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Modal functions
+        function openModal(title, icon) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-icon').textContent = icon;
+            document.getElementById('modal').classList.remove('hidden');
+            document.getElementById('modal').classList.add('flex');
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.add('hidden');
+            document.getElementById('modal').classList.remove('flex');
+        }
+
+        // Form submission
+        function handleSubmit(event) {
+            event.preventDefault();
+            alert('Terima kasih! Pesan Anda telah diterima. Tim OSIS akan segera menghubungi Anda.');
+            event.target.reset();
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            showPage('home');
+        });
+
+        // Add fade-in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationDelay = '0.1s';
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        document.querySelectorAll('.card-hover').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97e8745e12aff902',t:'MTc1Nzc3NTAwMi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
